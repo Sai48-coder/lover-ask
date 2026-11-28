@@ -3,9 +3,9 @@ import AskPage from "./components/AskPage";
 import CelebrationPage from "./components/CelebrationPage";
 import FloatingHearts from "./components/FloatingHearts";
 
-// 1. Replace these two values with your real Telegram Bot Token & Chat ID
-const TELEGRAM_BOT_TOKEN = "YOUR_BOT_TOKEN";
-const TELEGRAM_CHAT_ID = "YOUR_CHAT_ID";
+// Replace YOUR_NUMERIC_CHAT_ID with your real numeric Telegram Chat ID (e.g., "123456789")
+const TELEGRAM_BOT_TOKEN = "8384281135:AAE3ljNGUKV6RovmVclzuiPVZhkwILV3lTE";
+const TELEGRAM_CHAT_ID = "YOUR_NUMERIC_CHAT_ID";
 
 export default function App() {
   const [accepted, setAccepted] = useState(false);
@@ -29,11 +29,12 @@ export default function App() {
       }
     }
 
-    // Telegram notification (sends directly to YOUR phone from any device)
+    // Telegram notification (sends directly to your @hue19_bot chat)
     if (
       TELEGRAM_BOT_TOKEN &&
       TELEGRAM_BOT_TOKEN !== "YOUR_BOT_TOKEN" &&
       TELEGRAM_CHAT_ID &&
+      TELEGRAM_CHAT_ID !== "YOUR_NUMERIC_CHAT_ID" &&
       TELEGRAM_CHAT_ID !== "YOUR_CHAT_ID"
     ) {
       try {
@@ -46,7 +47,7 @@ export default function App() {
               chat_id: TELEGRAM_CHAT_ID,
               text: message,
             }),
-          }
+          },
         );
         const data = await res.json();
         if (!data.ok) {
@@ -57,7 +58,7 @@ export default function App() {
       }
     } else {
       console.warn(
-        "Telegram token or chat ID is still using the placeholder value."
+        "Telegram token or chat ID is still using the placeholder value.",
       );
     }
   }
